@@ -1,41 +1,75 @@
+
 ((* extends 'latex/index.tex.j2' *))
 
 ((* block docclass *))
 \documentclass[10pt,a4paper]{article}
 ((* endblock docclass *))
 
+
 ((* block predoc *))
+
+\begin{titlepage}
+\centering
+
+\vspace*{1.5cm}
+
+{\LARGE\bfseries Investigating River-Level Data Across Scotland\par}
+
+\vspace{0.8cm}
+
+{\large Emma Deyell, Gabriela Krawczyk \& Saba Sitter\par}
+
+\vspace{0.4cm}
+
+{\normalsize December 3rd 2026\par}
+
+\vspace{1.3cm}
+\hrule
+\vspace{0.8cm}
+
+\begin{flushleft}
+{\Large\bfseries Table of Contents}
+
+\vspace{0.5cm}
+
+\tableofcontents
+\end{flushleft}
+
+\end{titlepage}
+
 ((* endblock predoc *))
+
 
 ((* block definitions *))
 ((( super() )))
+% Show Setup as an unnumbered section
+\usepackage{etoolbox}
+\pretocmd{\section}{\ifnum\value{section}=0\relax\fi}{}{}
 
 % Remove automatic title and contents
 \renewcommand{\maketitle}{}
-\renewcommand{\tableofcontents}{}
 
-% Reduce paragraph spacing
-\setlength{\parskip}{3pt}
+% Moderate spacing for discussion text
+\setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
-\linespread{0.95}
+\linespread{1.05}
 
-% Reduce heading spacing
+% Moderate heading spacing
 \usepackage{titlesec}
-\titlespacing*{\section}{0pt}{10pt}{4pt}
-\titlespacing*{\subsection}{0pt}{8pt}{3pt}
-\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
 
-% Reduce figure spacing
+% Keep figures compact
 \setlength{\textfloatsep}{6pt}
 \setlength{\floatsep}{6pt}
 \setlength{\intextsep}{6pt}
 
-% Reduce code size
-\fvset{fontsize=\footnotesize}
+% Keep code compact
+\fvset{fontsize=\small}
 
 ((* endblock definitions *))
 
 ((* block margins *))
 \geometry{margin=1.5cm}
 ((* endblock margins *))
-
